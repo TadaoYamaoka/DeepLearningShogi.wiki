@@ -6,12 +6,14 @@ Welcome to the DeepLearningShogi wiki!
 ## 事前準備
 ### 必要なハードウエア
 - AVX命令に対応したx86-64 CPU
-- CUDA 10以上に対応したGPU(GeForce 1080など)
+- CUDA 10 以上に対応したGPU(GeForce 1080など)
+   - TensorRT対応を考えると10.2以上を強く推奨
 
 ### 必要なソフトウエア
 - NVIDIA ドライバ(詳細は後述)
-- CUDA 10.1 or 10.0 
-- cuDNN 7.6 or 7.5
+- CUDA 10.2
+- cuDNN 7.6
+- TensorRT 7
 - g++,または,VisualStudio (ソースコードからビルドする場合)
 
 ### お勧めな環境
@@ -26,11 +28,11 @@ Ubuntuユーザについてはdockerを使うことをお勧めします。
 - [Ubuntu18向け導入記事(楽)](https://qiita.com/kannkyo/items/c506437704cd62b31077)
 
 ### dockerのインストール(ubuntu)
-最新版のdlshogiは`pytorch/pytorch:1.3-cuda10.1-cudnn7-devel`環境下で動かせます。dockerの導入に関しては、例えば以下が参考になります。
+dockerの導入に関しては、例えば以下が参考になります。
 
 - [dockerを経由してpytorchの環境構築](https://qiita.com/tomp/items/50081b99df7963462488)
 
-dockerが正しく導入できた場合、以下のコマンドでcuda10.1+cudnn7が入ったコンテナを起動することが出来ます。
+dockerが正しく導入できた場合、以下のコマンドでcuda10.1+cudnn7が入ったコンテナを起動することが出来ます。以下の環境でwcsc29時代のdlshogiを動かすことが可能です。
 
     docker pull pytorch/pytorch:1.3-cuda10.1-cudnn7-devel
     docker run -v :/home:/home -it pytorch/pytorch:1.3-cuda10.1-cudnn7-devel
